@@ -20,17 +20,18 @@ export class AdventServiceInitiatorService {
   }
 
   initiateScenariosIfNotExisting(): void {
-    if (localStorage.getItem('scenario-stored') !== '2024') {
+    if (localStorage.getItem('scenario-stored') !== '2027') {
       localStorage.clear();
       this.initiateScenarios();
     }
   }
 
   initiateScenarios(): void {
-    let group = localStorage.getItem('group');
+    /*let group = localStorage.getItem('group');
     if (group !== null) {
       this.initiateScenariosWithGroup(group);
-    }
+    }*/
+    this.initiateScenariosWithGroup('2027');
   }
 
   private initiateScenariosWithGroup(group: string): void {
@@ -44,11 +45,20 @@ export class AdventServiceInitiatorService {
       case 'catry': { scenarios = this.createScenariosCatry(); break; }
       case 'doudette': { scenarios = this.createScenariosDoudette(); break; }
       case 'test': { scenarios = this.createScenariosTest(); break; }
+      case '2027': { scenarios = this.createScenarios2027(); break; }
     }
-    scenarios[0].enabled = true;
+    scenarios.forEach(scenario => scenario.enabled = true);
 
     this.service.saveScenarios(scenarios);
-    localStorage.setItem('scenario-stored', '2024');
+    localStorage.setItem('scenario-stored', '2027');
+  }
+
+  private createScenarios2027(): AdventScenario[] {
+    return [
+      this.puzzle15nr2("2027-12-01"),
+      new AdventScenarioWordle("2027-12-02", "CYGNE"),
+      new AdventScenarioWordle("2027-12-03", "CHAUD")
+    ];
   }
 
   private createScenariosBenoist(): AdventScenario[] {

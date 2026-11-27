@@ -30,9 +30,9 @@ export class AdventFifteenPuzzleComponent {
     console.log(`Scenario ${this.scenario.prefix} completed`)
     this.scenario.completed = true;
     this.scenarioService.markCompleted(this.scenario);
-    let that = this;
+    /*let that = this;
     setTimeout(function callback() {
       that.goToBoard();
-    }, 2000);
+    }, 2000);*/ 
   }
 }

@@ -45,6 +45,10 @@ export class MinigameLiquidsortBoardComponent implements AfterViewInit {
     this.loadSingleImage('liquidsort-bottle-closed');
   }
 
+  private areImagesLoaded(): boolean {
+    return this.images.has('liquidsort-bottle-empty') && this.images.has('liquidsort-bottle-closed');
+  }
+
   private loadSingleImage(key: string) {
     let obs = this.imageService.getImageForKey(key);
     obs.subscribe(res => {
@@ -77,6 +81,10 @@ export class MinigameLiquidsortBoardComponent implements AfterViewInit {
   }
   
   private draw() {
+    if (!this.areImagesLoaded()) {
+      return;
+    }
+
     this.ctx.clearRect(0, 0, this.widthPx, this.heightPx);
     
     this.service.bottles
